@@ -2,7 +2,7 @@
    No Project Gutenberg dependency. Only identifiable authors enter the live text pool. */
 (function(global){
 'use strict';
-const TYPES=['ESSAY','SHORT STORY','ARTICLE'],QUEUE_KEY='dailyReader.queue.v2',MAX_DAYS=5;
+const TYPES=['ESSAY','SHORT STORY','ARTICLE'],QUEUE_KEY='dailyReader.queue.v3',MAX_DAYS=5;
 const norm=s=>String(s||'').normalize('NFKD').toLowerCase();
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 function shuffle(items,seed){const a=items.slice();let x=seed>>>0;for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
