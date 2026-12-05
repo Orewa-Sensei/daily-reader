@@ -113,7 +113,7 @@ function selectEdition(){
  window.__editionDiagnostics=result.diagnostics;
  return result.items;
 }
-const DISCOVERY_CURRENT='dailyReader.currentEdition.v2';
+const DISCOVERY_CURRENT='dailyReader.currentEdition.v3';
 state.presented=Array.isArray(state.presented)?state.presented:[];
 const excludedFromReserve=new Set([
  ...state.history.map(h=>h.id||h.reading?.id).filter(Boolean),
