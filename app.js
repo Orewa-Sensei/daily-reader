@@ -109,7 +109,9 @@ const today=new Date();
 function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 if(state.editionDate!==dateKey(today)){state.editionDate=dateKey(today);state.refreshCount=0}
 function selectEdition(){
- const result=DailyReaderEngine.buildEdition(SEEDS,state.history,{now:today,refreshCount:state.refreshCount});
+ const safeSeeds=SEEDS.filter(w=>!/gutenberg\.org/i.test(String(w.url||'')+' '+String(w.source||'')));
+ const safeCatalogue=[...(window.DAILY_READER_CATALOGUE||[])].filter(w=>!/gutenberg\.org/i.test(String(w.url||'')+' '+String(w.source||'')));
+ const result=DailyReaderEngine.buildEdition(safeSeeds.concat(safeCatalogue),state.history,{now:today,refreshCount:state.refreshCount});
  window.__editionDiagnostics=result.diagnostics;
  return result.items;
 }
