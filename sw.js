@@ -1,5 +1,5 @@
-const CACHE = 'daily-reader-shell-v25';
-const SHELL = ['./', './index.html', './styles.css?v=20261121-4', './catalogue.js?v=20261125-2', './discovery.js?v=20261205-1', './recommendation-engine.js?v=20261124-2', './app.js?v=20261205-1', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'daily-reader-shell-v26';
+const SHELL = ['./', './index.html', './styles.css?v=20261121-4', './catalogue.js?v=20261125-2', './discovery.js?v=20261205-2', './recommendation-engine.js?v=20261124-2', './app.js?v=20261205-2', './manifest.webmanifest', './icon.svg'];
 const META = './__daily_reader_cache_created__';
 const MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 
