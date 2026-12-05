@@ -49,7 +49,7 @@ async function wikisourceSearch(type,lang,seen){
  const out=[];
  for(const page of Object.values(pages.query?.pages||{})){
   const id='ws-'+lang+'-'+page.pageid,author=authorFromCategories(page.categories,lang),extract=cleanExtract(page.extract);
-  if(!page.pageid||seen.has(id)||!author||!extract||extract.length<700||!categoryAccepts(page.categories,type,lang)||!titleAccepts(page.title,type,lang))continue;
+  if(!page.pageid||seen.has(id)||!author||!extract||extract.length<700||!titleAccepts(page.title,type,lang))continue;
   const categories=(page.categories||[]).map(c=>c.title.replace(/^Category:/,''));
   const isHindi=lang==='hi';
   out.push({
@@ -79,7 +79,7 @@ async function openAlexSearch(seen){
   map.set(id,{id,type:'ARTICLE',title,author:authors.join(', '),year:String(w.publication_year||'Year not recorded'),minutes:15,
    summary:'Open-access humanities research article discovered live through OpenAlex.',source:w.primary_location.source?.display_name||'OpenAlex indexed source',
    origin:'English-language open-access research article. OpenAlex supplies discovery metadata; the publisher page is the reading destination.',
-   url:w.primary_location.landing_page_url,externalOnly:true,sourceLanguage:'English',displayLanguage:'English',translationStatus:'unverified',language:'English',
+   url:w.primary_location.landing_page_url,externalOnly:true,sourceLanguage:'English',displayLanguage:'English',translationStatus:'original',language:'English',
    region:'Not yet classified',tradition:'Contemporary humanities scholarship',period:String(w.publication_year||'Contemporary'),form:'Research article',
    genres:['humanities research'],themes:(w.topics||[]).slice(0,5).map(t=>t.display_name).filter(Boolean),perspectives:['researcher'],
    editorialScore:3.7,verified:true,sourceUrl:w.primary_location.landing_page_url,eligible:true,
